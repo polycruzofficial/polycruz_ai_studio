@@ -1,5 +1,7 @@
+import Link from "next/link";
 import Image from "next/image";
 import { FormEvent, useState } from "react";
+import { usePathname } from "next/navigation";
 import Layout from "components/ui/Layout";
 import PresetSelect from "./components/PresetSelect";
 import DragAndDrop from "components/ui/DragAndDrop";
@@ -10,6 +12,7 @@ import { MdOutlineCloudUpload } from "react-icons/md";
 const promptImages = new Array(6).fill(1);
 
 const Home = () => {
+  const pathname = usePathname();
   const [isPromptImagesGenerated, setIsPromptImagesGenerated] = useState(false);
 
   const handleCreate = (e: FormEvent<HTMLFormElement>) => {
@@ -89,9 +92,12 @@ const Home = () => {
                 </div>
               ))}
             </div>
-            <button className="w-full mt-10 px-6 py-3 rounded-xl text-sm font-medium text-black bg-primary-light hover:bg-blue-600 hover:text-white">
+            <Link
+              href={`${pathname}/generate-traits`}
+              className="w-full block mt-10 px-6 py-3 rounded-xl text-sm font-medium text-center text-black bg-primary-light hover:bg-blue-600 hover:text-white"
+            >
               Select Avatar & Generate Metadata
-            </button>
+            </Link>
           </div>
         )}
       </div>
