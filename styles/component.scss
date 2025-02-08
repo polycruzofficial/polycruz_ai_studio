@@ -1,0 +1,89 @@
+.table-header {
+  color: #666873;
+  font-weight: 500;
+}
+.search-input {
+  input:focus {
+    outline: none !important;
+    border: none !important;
+    --tw-ring-color: #0000;
+    --tw-ring-offset-shadow: none;
+    --tw-ring-shadow: none;
+    box-shadow: none;
+    border-color: #0000;
+  }
+}
+
+.nav-selected {
+  filter: brightness(800%);
+}
+// .app-dropdown {
+//   .MuiInputBase-input {
+//     color: white;
+//   }
+// }
+.unselectable {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.hover-box:hover {
+  .hover-item {
+    display: flex;
+    animation: fadeOut 1s;
+  }
+}
+
+.nft-list-box-row {
+  height: calc(100vh - 384px);
+  overflow-y: auto;
+  padding: 0px 8px;
+}
+.nft-list-box-card {
+  height: calc(100vh - 345px);
+  overflow-y: auto;
+  padding: 0px 10px !important;
+}
+.nft-filter-box {
+  height: calc(100vh - 284px);
+  overflow-y: auto;
+  padding-top: 18px;
+  min-width: 450px;
+  border-left: 0px !important;
+  border-bottom: 0px !important;
+}
+
+.nft-activity-section {
+  height: calc(100vh - 231px);
+  overflow: hidden;
+}
+::-webkit-scrollbar {
+  // display: none !important;
+}
+
+.trait-card {
+  max-height: 160px;
+  overflow-y: auto;
+}
+::-webkit-scrollbar {
+  // display: none !important;
+}
+
+.app-icon {
+  cursor: pointer;
+  img {
+    height: 22px;
+  }
+}

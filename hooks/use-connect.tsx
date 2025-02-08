@@ -1,0 +1,119 @@
+import { useEffect, useState, createContext, ReactNode } from "react";
+import Web3Modal from "web3modal";
+import { ethers } from "ethers";
+
+const web3modalStorageKey = "WEB3_CONNECT_CACHED_PROVIDER";
+
+export const WalletContext = createContext<any>({});
+
+export const WalletProvider = ({ children }: { children: ReactNode }) => {
+  const [address, setAddress] = useState<string | undefined>(undefined);
+  const [balance, setBalance] = useState<string | undefined>(undefined);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<boolean>(false);
+  const web3Modal =
+    typeof window !== "undefined" && new Web3Modal({ cacheProvider: true });
+
+  useEffect(() => {
+    async function checkConnection() {
+      try {
+        if (window && window.ethereum) {
+          if (localStorage.getItem(web3modalStorageKey)) {
+            await connectToWallet();
+          }
+        } else {
+          console.log("window or window.ethereum is not available");
+        }
+      } catch (error) {
+        console.log(error, "Catch error Account is not connected");
+      }
+    }
+    checkConnection();
+  }, []);
+
+  const setWalletAddress = async (provider: ethers.BrowserProvider) => { 
+    try {
+      const signer = await provider.getSigner(); 
+      if (signer) {
+        const web3Address = await signer.getAddress();
+        setAddress(web3Address);
+        await getBalance(provider, web3Address); 
+      }
+    } catch (error) {
+      console.log(
+        "Account not connected; logged from setWalletAddress function"
+      );
+    }
+  };
+
+  const getBalance = async (provider: ethers.BrowserProvider, walletAddress: string) => { 
+    const walletBalance = await provider.getBalance(walletAddress);
+    const balanceInEth = ethers.formatEther(walletBalance); 
+    setBalance(balanceInEth);
+  };
+
+  const disconnectWallet = () => {
+    setAddress(undefined);
+    setBalance(undefined);
+    web3Modal && web3Modal.clearCachedProvider();
+  };
+
+  const checkIfExtensionIsAvailable = () => {
+    if (
+      (window && window.web3 === undefined) ||
+      (window && window.ethereum === undefined)
+    ) {
+      setError(true);
+      web3Modal && web3Modal.toggleModal();
+    }
+  };
+
+  const connectToWallet = async () => {
+    try {
+      setLoading(true);
+      checkIfExtensionIsAvailable();
+      const connection = web3Modal && (await web3Modal.connect());
+      const provider = new ethers.BrowserProvider(connection); 
+      await subscribeProvider(connection);
+
+      await setWalletAddress(provider); 
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log(
+        error,
+        "got this error on connectToWallet catch block while connecting the wallet"
+      );
+    }
+  };
+
+  const subscribeProvider = async (connection: any) => {
+    connection.on("close", () => {
+      disconnectWallet();
+    });
+    connection.on("accountsChanged", async (accounts: string[]) => {
+      if (accounts?.length) {
+        setAddress(accounts[0]);
+        const provider = new ethers.BrowserProvider(connection); 
+        await getBalance(provider, accounts[0]); 
+      } else {
+        disconnectWallet();
+      }
+    });
+  };
+
+  return (
+    <WalletContext.Provider
+      value={{
+        address,
+        balance,
+        loading,
+        error,
+        connectToWallet,
+        disconnectWallet,
+      }}
+    >
+      {children}
+    </WalletContext.Provider>
+  );
+};
