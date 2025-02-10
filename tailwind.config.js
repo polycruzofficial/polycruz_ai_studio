@@ -60,7 +60,7 @@ module.exports = {
         "primary-slight-light": "#A49BFF",
         "indication-green": "#10DAB6",
         "light-text-color": "#777E90",
-
+        "light-gray": "#262626",
         //Tremor
 
         tremor: {

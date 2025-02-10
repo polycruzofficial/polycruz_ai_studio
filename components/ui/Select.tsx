@@ -40,7 +40,7 @@ const Select: React.FC<SelectProps> = ({
         </span>
       </div>
       {isOpen && (
-        <div className="absolute w-full border border-black01 rounded-md mt-2 shadow-lg z-10">
+        <div className="absolute w-full border border-black01 rounded-md mt-2 shadow-lg z-10 bg-blackLight">
           {options.map((option) => (
             <div
               key={option.value}
@@ -57,24 +57,3 @@ const Select: React.FC<SelectProps> = ({
 };
 
 export default Select;
-
-// Usage Example
-/* const App = () => {
-  const options = [
-    { value: "apple", label: "Apple 🍏" },
-    { value: "banana", label: "Banana 🍌" },
-    { value: "cherry", label: "Cherry 🍒" },
-  ];
-
-  const handleChange = (value: string) => {
-    console.log("Selected:", value);
-  };
-
-  return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100">
-      <CustomSelect options={options} onChange={handleChange} />
-    </div>
-  );
-};
-
-export default App; */
