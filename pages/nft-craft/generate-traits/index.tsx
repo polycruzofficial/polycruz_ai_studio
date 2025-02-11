@@ -8,6 +8,7 @@ import { FaTwitter } from "react-icons/fa";
 import { FaDiscord } from "react-icons/fa";
 import { SlGlobe } from "react-icons/sl";
 import ImagePreviewModal from "./components/modals/ImagePriviewModal";
+import GeneratingNftCraftModal from "./components/modals/GeneratingNftModal";
 
 interface ITraitValue {
   value: string;
@@ -19,7 +20,9 @@ const traitValueObj: ITraitValue = { value: "", rarity: "", prompt: "" };
 
 const GenerateTraits = () => {
   const [traits, setTraits] = useState([[traitValueObj]]);
-  const [isPreviewOpen, setIsPreviewOpen] = useState(true);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [isGeneratingNftCraft, setIsGeneratingNftCraft] = useState(false);
+  const [isGeneratedNftCraft, setIsGeneratedNftCraft] = useState(false);
 
   const handleAddTraitValue = (parentIndex: number) => {
     setTraits((prevTraits) =>
@@ -104,7 +107,13 @@ const GenerateTraits = () => {
               <div className="flex flex-col gap-5">
                 <p>How many Images?</p>
                 <RangePicker />
-                <button className="px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary-light text-black hover:bg-blue-600 hover:text-white">
+                <button
+                  onClick={() => {
+                    setIsGeneratingNftCraft(true);
+                    setIsGeneratedNftCraft(false);
+                  }}
+                  className="px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary-light text-black hover:bg-blue-600 hover:text-white"
+                >
                   Generate NFT
                 </button>
               </div>
@@ -138,6 +147,14 @@ const GenerateTraits = () => {
         show={isPreviewOpen}
         onClose={() => setIsPreviewOpen(false)}
       />
+
+      {isGeneratingNftCraft && (
+        <GeneratingNftCraftModal
+          show={isGeneratingNftCraft}
+          onClose={() => setIsGeneratingNftCraft(false)}
+          setIsGeneratedNftCraft={setIsGeneratedNftCraft}
+        />
+      )}
     </>
   );
 };
