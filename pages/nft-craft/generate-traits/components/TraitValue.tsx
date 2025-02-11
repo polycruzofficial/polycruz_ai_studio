@@ -105,6 +105,8 @@ const TraitValue: FC<TraitValueProps> = ({
         <FaPlus />
         <span>Trait Value</span>
       </button>
+
+      <hr className="my-5 border-black01" />
     </>
   );
 };

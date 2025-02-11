@@ -2,8 +2,12 @@ import { useState } from "react";
 import Image from "next/image";
 import Layout from "components/ui/Layout";
 import TraitValue from "./components/TraitValue";
-import { FaPlus } from "react-icons/fa";
+import { FaPlus, FaTelegram } from "react-icons/fa";
 import { BsArrowsAngleExpand } from "react-icons/bs";
+import { FaTwitter } from "react-icons/fa";
+import { FaDiscord } from "react-icons/fa";
+import { SlGlobe } from "react-icons/sl";
+import ImagePreviewModal from "./components/modals/ImagePriviewModal";
 
 interface ITraitValue {
   value: string;
@@ -15,6 +19,7 @@ const traitValueObj: ITraitValue = { value: "", rarity: "", prompt: "" };
 
 const GenerateTraits = () => {
   const [traits, setTraits] = useState([[traitValueObj]]);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(true);
 
   const handleAddTraitValue = (parentIndex: number) => {
     setTraits((prevTraits) =>
@@ -52,59 +57,88 @@ const GenerateTraits = () => {
   };
 
   return (
-    <Layout>
-      <div className="flex-1 flex">
-        <div className="flex-1 px-7 py-14">
-          <p className="text-lg font-medium">Auto Generate Traits</p>
+    <>
+      <Layout>
+        <div className="flex-1 flex">
+          <div className="flex-1 px-7 py-14">
+            <p className="text-lg font-medium">Auto Generate Traits</p>
 
-          {traits.map((trait, index) => (
-            <TraitValue
-              key={index}
-              parentIndex={index}
-              traitValues={trait}
-              handleAddTraitValue={handleAddTraitValue}
-              handleRemoveTraitValue={handleRemoveTraitValue}
-              handleTraitValueChange={handleTraitValueChange}
-            />
-          ))}
-
-          <button
-            onClick={() => setTraits([...traits, [traitValueObj]])}
-            className="mt-5 px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary-light text-black hover:bg-blue-600 hover:text-white"
-          >
-            <FaPlus />
-            <span>New Trait</span>
-          </button>
-        </div>
-
-        <div className="px-4 py-5 max-w-[312px] w-full flex flex-col border-l border-l-black01 bg-light-blue">
-          <div>
-            <div className="max-w-[300px] max-h-[300px] relative w-full h-full rounded-[10px]">
-              <Image
-                src="https://picsum.photos/200"
-                alt=""
-                width={100}
-                height={100}
-                className="max-w-[280px] max-h-[280px] w-full h-full rounded-[10px]"
+            {traits.map((trait, index) => (
+              <TraitValue
+                key={index}
+                parentIndex={index}
+                traitValues={trait}
+                handleAddTraitValue={handleAddTraitValue}
+                handleRemoveTraitValue={handleRemoveTraitValue}
+                handleTraitValueChange={handleTraitValueChange}
               />
-              <button className="w-7 h-7 absolute top-1 right-1 flex justify-center items-center rounded-lg bg-light-gray">
-                <BsArrowsAngleExpand className="w-4 h-3 text-white" />
-              </button>
-            </div>
+            ))}
 
-            <div className="flex flex-col gap-5">
-              <p>How many Images?</p>
-              <RangePicker />
-              <button className="px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary-light text-black hover:bg-blue-600 hover:text-white">
-                Generate NFT
-              </button>
-            </div>
+            <button
+              onClick={() => setTraits([...traits, [traitValueObj]])}
+              className="mt-5 px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary-light text-black hover:bg-blue-600 hover:text-white"
+            >
+              <FaPlus />
+              <span>New Trait</span>
+            </button>
           </div>
 
-          <div className="flex-1"></div>
+          <div className="px-4 py-5 max-w-[312px] w-full flex flex-col border-l border-l-black01 bg-light-blue">
+            <div className="flex-1">
+              <div className="max-w-[300px] max-h-[300px] relative w-full h-full rounded-[10px]">
+                <Image
+                  src="https://picsum.photos/200"
+                  alt=""
+                  width={100}
+                  height={100}
+                  className="max-w-[280px] max-h-[280px] w-full h-full rounded-[10px]"
+                />
+                <button
+                  onClick={() => setIsPreviewOpen(true)}
+                  className="w-7 h-7 absolute top-1 right-1 flex justify-center items-center rounded-lg bg-light-gray"
+                >
+                  <BsArrowsAngleExpand className="w-4 h-3 text-white" />
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-5">
+                <p>How many Images?</p>
+                <RangePicker />
+                <button className="px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary-light text-black hover:bg-blue-600 hover:text-white">
+                  Generate NFT
+                </button>
+              </div>
+            </div>
+
+            <div className="text-center">
+              <p className="font-medium">Select your generat Post</p>
+              <p className="mt-1 text-xs text-grey">
+                Congrats! You have built the most amazing art in the world!
+              </p>
+              <button
+                onClick={() => setTraits([...traits, [traitValueObj]])}
+                className="w-full mt-5 px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary-light text-black hover:bg-blue-600 hover:text-white"
+              >
+                <FaPlus />
+                <span>Manually Add Metadata</span>
+              </button>
+              <hr className="my-5 border-black01" />
+              <div className="flex justify-center gap-5 text-2xl">
+                <FaTwitter />
+                <FaDiscord />
+                <SlGlobe />
+                <FaTelegram />
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </Layout>
+      </Layout>
+
+      <ImagePreviewModal
+        show={isPreviewOpen}
+        onClose={() => setIsPreviewOpen(false)}
+      />
+    </>
   );
 };
 
@@ -121,7 +155,9 @@ const RangePicker = () => {
         onChange={(e) => setRange(e.target.value)}
         className="flex-1 max-w-[200px]"
       />
-      <span className="flex-shrink-0">{range}</span>
+      <span className="flex-shrink-0 px-5 py-2 border rounded-sm bg-opacity-80 border-black01 bg-light-gray">
+        {range}
+      </span>
     </div>
   );
 };
