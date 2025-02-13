@@ -4,6 +4,7 @@ import Layout from "components/ui/Layout";
 import TraitValue from "./components/TraitValue";
 import ImagePreviewModal from "./components/modals/ImagePriviewModal";
 import GeneratingNftCraftModal from "./components/modals/GeneratingNftModal";
+import MetadataModal from "./components/modals/MetadataModal";
 import { SlGlobe } from "react-icons/sl";
 import { FaDiscord } from "react-icons/fa";
 import { FaTwitter } from "react-icons/fa";
@@ -12,7 +13,6 @@ import { FaPlus, FaTelegram } from "react-icons/fa";
 import { BsArrowsAngleExpand } from "react-icons/bs";
 import { CiMenuKebab, CiShare1 } from "react-icons/ci";
 import { AiOutlineExport } from "react-icons/ai";
-import MetadataModal from "./components/modals/MetadataModal";
 
 interface ITraitValue {
   value: string;
@@ -27,6 +27,7 @@ const GenerateTraits = () => {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [isGeneratingNftCraft, setIsGeneratingNftCraft] = useState(false);
   const [isGeneratedNftCraft, setIsGeneratedNftCraft] = useState(false);
+  const [isMetadataModalOpen, setIsMetadataModalOpen] = useState(false);
 
   const handleAddTraitValue = (parentIndex: number) => {
     setTraits((prevTraits) =>
@@ -106,7 +107,7 @@ const GenerateTraits = () => {
 
               <div className="flex-1 grid grid-cols-10 gap-5 overflow-auto">
                 {new Array(30).fill(1).map((_, index) => (
-                  <div className="col-span-2">
+                  <div onClick={() => setIsMetadataModalOpen(true)} className="col-span-2">
                     <div
                       key={index}
                       className="max-w-[300px] max-h-[300px] relative w-full min-h-full rounded-[10px] group overflow-hidden"
@@ -125,7 +126,7 @@ const GenerateTraits = () => {
                   </div>
                 ))}
 
-                <MetadataModal show={true} onClose={() => {}} />
+                <MetadataModal show={isMetadataModalOpen} onClose={() => setIsMetadataModalOpen(false)} />
               </div>
 
               <button className="px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary-light text-black hover:bg-blue-600 hover:text-white">

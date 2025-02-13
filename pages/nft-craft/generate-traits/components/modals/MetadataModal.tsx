@@ -130,7 +130,7 @@ const MetadataModal: FC<MetadataModalProps> = ({ show, onClose }) => {
     <>
       {show ? (
         <div className="fixed inset-0 flex justify-center items-center bg-black bg-opacity-50">
-          <div className="relative max-w-[738px] max-h-[738px] w-full h-full p-10 rounded-[40px] overflow-auto bg-black">
+          <div className="relative max-w-[50%] max-h-[70%] w-full h-full p-10 rounded-[40px] overflow-auto bg-black">
             <button
               onClick={onClose}
               className="px-3 py-1 absolute top-5 right-5 flex justify-center items-center gap-2 text-sm rounded-full bg-opacity-50 text-white bg-light-gray"
