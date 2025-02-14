@@ -30,7 +30,7 @@ const Layout: FC<Props> = ({ children, header, noPadding = false }) => {
       <NetworkWarning />
       <main
         className={cn(
-          "flex max-w-screen h-screen overflow-hidden  bg-light-black-light dark:bg-dark-black-light antialiased font-inter"
+          "flex max-w-screen h-screen overflow-hidden bg-black antialiased font-inter"
         )}
       >
         <nav
