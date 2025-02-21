@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import Layout from "components/ui/Layout";
 import { FaEthereum } from "react-icons/fa";
-import { DownloadCloud, HeartIcon, Share } from "lucide-react";
+import { DownloadCloud, Share } from "lucide-react";
 
 const tabs = ["Text To Video", "Image to Video"];
 
@@ -97,7 +97,7 @@ const Video = () => {
 };
 
 const VideoComponent = () => {
-  const videoRef = useRef(null);
+  const videoRef = useRef<any>(null);
 
   const handleMouseEnter = () => {
     if (videoRef.current) {
@@ -108,7 +108,7 @@ const VideoComponent = () => {
   const handleMouseLeave = () => {
     if (videoRef.current) {
       videoRef.current.pause();
-      videoRef.current.currentTime = 0; // Reset to the beginning
+      videoRef.current.currentTime = 0;
     }
   };
 
