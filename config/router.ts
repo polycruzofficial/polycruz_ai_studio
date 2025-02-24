@@ -15,13 +15,18 @@ const routes = {
   counterFeit:"/detectcounter",
   gamefi: "/gamefi",
 
-  nftCraft: 'nft-craft',
-  digiCraft: 'digi-craft',
-  traitCraft: 'trait-craft',
-  audio: 'audio',
-  video: 'video',
-  exportAssets: "export-assets",
-  settings: 'settings'
+  nftCraft: '/nft-craft',
+  digiCraft: '/digi-craft',
+  traitCraft: '/trait-craft',
+  audio: '/audio',
+
+  video: '/video',
+  videoStandard: '/video/standard',
+  videoCinematic: '/video/cinematic',
+  videoShort: '/video/short',
+
+  exportAssets: "/export-assets",
+  settings: '/settings'
 };
 
 export default routes;

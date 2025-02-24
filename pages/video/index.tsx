@@ -1,100 +1,6 @@
 import React, { useRef, useState } from "react";
-import Layout from "components/ui/Layout";
-import { FaEthereum } from "react-icons/fa";
 import { DownloadCloud, Share } from "lucide-react";
-
-const tabs = ["Text To Video", "Image to Video"];
-
-const GenerateVideo = () => {
-  const [activeTab, setActiveTab] = useState(tabs[1]);
-
-  return (
-    <div className="p-[10px] rounded-lg bg-light-blue">
-      <div className="space-x-5">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-3 py-4 text-sm border-b-2 ${
-              activeTab === tab
-                ? "text-white border-b-primary-light"
-                : "border-b-transparent text-grey"
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-      {activeTab === tabs[0] && (
-        <textarea
-          className="mt-3 p-3 w-full border rounded-md text-sm border-black01 bg-transparent text-white placeholder:text-grey"
-          placeholder="Describe the image you want to generate"
-        />
-      )}
-      {activeTab === tabs[1] && (
-        <>
-          <label
-            htmlFor="upload-image"
-            className="w-full h-[100px] mt-3 flex justify-center items-center border rounded-[6px] text-sm font-medium cursor-pointer bg-blackLight border-primary-light"
-          >
-            Upload Image to Generate(JPEG,PNG)
-          </label>
-          <input
-            type="file"
-            accept="image/*"
-            className="hidden"
-            id="upload-image"
-          />
-        </>
-      )}
-      <div className="flex justify-end">
-        <button className="mt-3 px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary text-white">
-          <FaEthereum size={16} />
-          <span>Generate</span>
-        </button>
-      </div>
-    </div>
-  );
-};
-
-const discoverTabs = ["Discover", "My Videos"];
-
-const Discover = () => {
-  const [activeTab, setActiveTab] = useState(discoverTabs[1]);
-
-  return (
-    <div className="mt-5">
-      <div className="space-x-5">
-        {discoverTabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-3 py-4 text-sm border-b-2 ${
-              activeTab === tab
-                ? "text-white border-b-primary-light"
-                : "border-b-transparent text-grey"
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
-      <Gallery />
-    </div>
-  );
-};
-
-const Video = () => {
-  return (
-    <Layout>
-      <div className="flex-1 p-[30px] overflow-auto">
-        <GenerateVideo />
-        <Discover />
-      </div>
-    </Layout>
-  );
-};
+import Layout from "components/ui/Layout";
 
 const VideoComponent = () => {
   const videoRef = useRef<any>(null);
@@ -179,5 +85,45 @@ function Gallery() {
     </>
   );
 }
+
+const discoverTabs = ["Discover", "My Videos"];
+
+const Discover = () => {
+  const [activeTab, setActiveTab] = useState(discoverTabs[1]);
+
+  return (
+    <div className="mt-5">
+      <div className="space-x-5">
+        {discoverTabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            className={`px-3 py-4 text-sm border-b-2 ${
+              activeTab === tab
+                ? "text-white border-b-primary-light"
+                : "border-b-transparent text-grey"
+            }`}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+
+      <Gallery />
+    </div>
+  );
+};
+
+const Video = () => {
+  const [step, setStep] = useState(1);
+
+  return (
+    <Layout>
+      <div className="flex-1 p-[30px] overflow-auto">
+        <Discover />
+      </div>
+    </Layout>
+  );
+};
 
 export default Video;

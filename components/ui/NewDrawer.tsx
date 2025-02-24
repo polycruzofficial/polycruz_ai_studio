@@ -1,6 +1,6 @@
 import routes from "config/router";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import navLogo from "public/icons/logo.svg";
 import { useRouter } from "next/router";
@@ -15,6 +15,7 @@ interface NavListProps {
   link: string;
   title: string;
   display: boolean;
+  subItems?: NavListProps[];
 }
 
 function NewDrawer({
@@ -30,6 +31,9 @@ function NewDrawer({
   const router = useRouter();
   const connectionStatus = useActiveWalletConnectionStatus();
   const isWalletConnected = connectionStatus === "connected";
+  const [expandedMenus, setExpandedMenus] = useState<{
+    [key: string]: boolean;
+  }>({});
 
   const handleMouseEnter = () => {
     setIsMenuExpanded(true);
@@ -39,6 +43,11 @@ function NewDrawer({
     setIsMenuExpanded(false);
   };
 
+  const toggleSubMenu = (link: string, hasSubItems: boolean) => {
+    setExpandedMenus((prev) => ({ ...prev, [link]: !prev[link] }));
+    router.push(link);
+  };
+
   const checkUrl = (link: string) => {
     if (link == "/") {
       return router.pathname == link;
@@ -46,6 +55,19 @@ function NewDrawer({
       return router.pathname.includes(link);
     }
   };
+
+  useEffect(() => {
+    const newExpandedMenus: { [key: string]: boolean } = {};
+    baseNavItems.forEach((item) => {
+      if (
+        router.pathname.includes(item.link) ||
+        item.subItems?.some((subItem) => router.pathname.includes(subItem.link))
+      ) {
+        newExpandedMenus[item.link] = true;
+      }
+    });
+    setExpandedMenus(newExpandedMenus);
+  }, [router.pathname]);
 
   const baseNavItems: NavListProps[] = [
     {
@@ -131,6 +153,50 @@ function NewDrawer({
       link: routes.video,
       title: "Video",
       display: true,
+      subItems: [
+        {
+          logo: (
+            <ExploreIcon
+              className={`fill-grey dark:hover:fill-dark-primary-light hover:fill-primary ${
+                checkUrl(routes.videoStandard)
+                  ? "dark:fill-dark-primary-light fill-primary"
+                  : "fill-grey"
+              }`}
+            />
+          ),
+          link: routes.videoStandard,
+          title: "Video Standard",
+          display: true,
+        },
+        {
+          logo: (
+            <ExploreIcon
+              className={`fill-grey dark:hover:fill-dark-primary-light hover:fill-primary ${
+                checkUrl(routes.videoCinematic)
+                  ? "dark:fill-dark-primary-light fill-primary"
+                  : "fill-grey"
+              }`}
+            />
+          ),
+          link: routes.videoCinematic,
+          title: "Video Cinematic",
+          display: true,
+        },
+        {
+          logo: (
+            <ExploreIcon
+              className={`fill-grey dark:hover:fill-dark-primary-light hover:fill-primary ${
+                checkUrl(routes.videoCinematic)
+                  ? "dark:fill-dark-primary-light fill-primary"
+                  : "fill-grey"
+              }`}
+            />
+          ),
+          link: routes.videoShort,
+          title: "Video Short",
+          display: true,
+        },
+      ],
     },
     {
       logo: (
@@ -160,25 +226,6 @@ function NewDrawer({
       title: "Settings",
       display: true,
     },
-    /* {
-      logo: (
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="0 0 24 24" 
-          className={`w-6 h-6 fill-grey dark:hover:fill-dark-primary-light hover:fill-primary
-            ${
-              checkUrl(routes.watchlist)
-                ? "dark:fill-dark-primary-light fill-primary"
-                : "fill-grey"
-            }`}
-        >
-          <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-        </svg>
-      ),
-      link: routes.watchlist,
-      title: "Compare",
-      display: true,
-    } */
   ];
 
   const walletNavItems: NavListProps[] = isWalletConnected
@@ -238,37 +285,57 @@ function NewDrawer({
       </div>
 
       <div className="flex gap-3 flex-col justify-center items-center w-full">
-        {navList.map((item, index) => (
-          <Link
-            href={item.link}
-            className={cn(
-              `px-4 py-3 items-center ${
-                isMenuExpanded ? "justify-start" : "justify-center"
-              } group-hover:pl-[14px] w-full flex min-h-[44px] transition-colors duration-200 ease-in-out 
+        {navList.map((item) => (
+          <div key={item.link} className="w-full">
+            <button
+              className={cn(
+                `px-4 py-3 items-center ${
+                  isMenuExpanded ? "justify-start" : "justify-center"
+                } group-hover:pl-[14px] w-full flex min-h-[44px] transition-colors duration-200 ease-in-out 
                 group-hover:pr-[41px] text-grey dark:hover:text-white dark:hover:bg-dark-black-01 hover:bg-light-black-01 hover:text-black`,
-              checkUrl(item.link)
-                ? "border-r-2 dark:border-dark-primary-light dark:bg-dark-black-01 border-light-primary-light bg-light-black-01"
-                : ""
-            )}
-            key={item.link}
-          >
-            <div
-              className={`inline-flex items-center w-auto  ${
-                checkUrl(item.link) && "dark:text-white text-black"
-              }`}
+                checkUrl(item.link) || expandedMenus[item.link]
+                  ? "border-r-2 dark:border-dark-primary-light dark:bg-dark-black-01 border-light-primary-light bg-light-black-01"
+                  : ""
+              )}
+              onClick={() => toggleSubMenu(item.link, !!item.subItems)}
             >
-              {item.logo}
-              <span
-                className={cn(
-                  `whitespace-nowrap ml-2 text-sm truncate ${
-                    isMenuExpanded ? "inline-block" : "hidden"
-                  }`
-                )}
+              <div
+                className={`inline-flex items-center w-auto ${
+                  checkUrl(item.link) && "dark:text-white text-black"
+                }`}
               >
-                {item.title}
-              </span>
-            </div>
-          </Link>
+                {item.logo}
+                <span
+                  className={cn(
+                    `whitespace-nowrap ml-2 text-sm truncate ${
+                      isMenuExpanded ? "inline-block" : "hidden"
+                    }`
+                  )}
+                >
+                  {item.title}
+                </span>
+              </div>
+            </button>
+            {item.subItems && expandedMenus[item.link] && (
+              <div className="ml-6 flex flex-col gap-3">
+                {item.subItems.map((subItem) => (
+                  <button
+                    key={subItem.link}
+                    className={cn(
+                      `first-of-type:mt-3 p-2 flex items-center transition-colors duration-200 ease-in-out text-grey dark:hover:text-white dark:hover:bg-dark-black-01 hover:bg-light-black-01 hover:text-black`,
+                      checkUrl(subItem.link) ? "bg-dark-black-01" : ""
+                    )}
+                    onClick={() => toggleSubMenu(subItem.link, false)}
+                  >
+                    {subItem.logo}
+                    {isMenuExpanded && (
+                      <span className="ml-2">{subItem.title}</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         ))}
       </div>
     </div>
