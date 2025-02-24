@@ -1,188 +1,99 @@
-import { useRouter } from "next/router";
-import React, { Dispatch, SetStateAction, useRef, useState } from "react";
-import { FaEthereum } from "react-icons/fa";
+import React, { Dispatch, SetStateAction, useState } from "react";
 import { DownloadCloud, Share } from "lucide-react";
+import { FaRegImage } from "react-icons/fa";
+import VideoComponent from "./VideoComponent";
+import TextToImagePromptModal from "../modals/TextToImagePromptModal";
 
-const tabs = ["Text To Video", "Image to Video"];
+const generationCards = [
+  {
+    label: "Image to Video",
+    description:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Velit, dolorum.",
+  },
+  {
+    label: "Text to Video",
+    description:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Velit, dolorum.",
+  },
+  {
+    label: "AI Story Creator",
+    description:
+      "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Velit, dolorum.",
+  },
+];
 
-const GenerateVideo = () => {
-  const router = useRouter();
-  const [activeTab, setActiveTab] = useState(tabs[1]);
-
-  return (
-    <div className="p-[10px] rounded-lg bg-light-blue">
-      <div className="space-x-5">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-3 py-4 text-sm border-b-2 ${
-              activeTab === tab
-                ? "text-white border-b-primary-light"
-                : "border-b-transparent text-grey"
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-      {activeTab === tabs[0] && (
-        <textarea
-          className="mt-3 p-3 w-full border rounded-md text-sm border-black01 bg-transparent text-white placeholder:text-grey"
-          placeholder="Describe the image you want to generate"
-        />
-      )}
-      {activeTab === tabs[1] && (
-        <>
-          <label
-            htmlFor="upload-image"
-            className="w-full h-[100px] mt-3 flex justify-center items-center border rounded-[6px] text-sm font-medium cursor-pointer bg-blackLight border-primary-light"
-          >
-            Upload Image to Generate(JPEG,PNG)
-          </label>
-          <input
-            type="file"
-            accept="image/*"
-            className="hidden"
-            id="upload-image"
-          />
-        </>
-      )}
-      <div className="flex justify-end">
-        <button
-          onClick={() => router.push("/video/generate")}
-          className="mt-3 px-6 py-3 flex items-center justify-center gap-2 rounded-xl text-sm font-medium bg-primary text-white"
-        >
-          <FaEthereum size={16} />
-          <span>Generate</span>
-        </button>
-      </div>
-    </div>
-  );
-};
-
-const discoverTabs = ["Discover", "My Videos"];
-
-const Discover = () => {
-  const [activeTab, setActiveTab] = useState(discoverTabs[1]);
-
-  return (
-    <div className="mt-5">
-      <div className="space-x-5">
-        {discoverTabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-3 py-4 text-sm border-b-2 ${
-              activeTab === tab
-                ? "text-white border-b-primary-light"
-                : "border-b-transparent text-grey"
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
-      <Gallery />
-    </div>
-  );
-};
-
-const VideoComponent = () => {
-  const videoRef = useRef<any>(null);
-
-  const handleMouseEnter = () => {
-    if (videoRef.current) {
-      videoRef.current.play();
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-    }
-  };
-
-  return (
-    <div
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className="w-full h-full rounded-lg relative group hover:rounded-b-none"
-    >
-      <video
-        muted
-        playsInline
-        ref={videoRef}
-        src="/videos/2.mp4"
-        className="w-full h-full object-cover rounded-t-md"
-      ></video>
-
-      <div className="absolute z-10 hidden px-3 py-5 top-full w-full text-white bg-[#1c1c1c] rounded-b-md group-hover:block">
-        <div className="flex items-center gap-3">
-          <button className="py-1 flex-1 rounded-lg bg-stone-700">
-            Generate
-          </button>
-          <div className="flex-shrink-0 flex items-center gap-2">
-            <button className="w-5 h-5 rounded-lg flex-shrink-0">
-              <DownloadCloud size={16} />
-            </button>
-            <button className="w-5 h-5 rounded-lg flex-shrink-0">
-              <Share size={16} />
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-function Gallery() {
-  return (
-    <>
-      <div className="mt-5 grid grid-cols-4 grid-rows-12 gap-3">
-        <div className="row-span-12 rounded-lg">
-          <VideoComponent />
-        </div>
-        <div className="row-span-6 rounded-lg">
-          <VideoComponent />
-        </div>
-        <div className="row-span-12 rounded-lg">
-          <VideoComponent />
-        </div>
-        <div className="row-span-6 rounded-lg">
-          <VideoComponent />
-        </div>
-
-        <div className="row-span-12 rounded-lg">
-          <VideoComponent />
-        </div>
-        <div className="row-span-12 rounded-lg">
-          <VideoComponent />
-        </div>
-
-        <div className="row-span-6 rounded-lg">
-          <VideoComponent />
-        </div>
-        <div className="row-span-12 rounded-lg">
-          <VideoComponent />
-        </div>
-      </div>
-    </>
-  );
-}
+const recentProducts = [
+  "Product Showcase",
+  "Story Animation",
+  "Social Media AD",
+];
 
 const Step1: React.FC<{
   currentStep: number;
   setCurrentStep: Dispatch<SetStateAction<number>>;
 }> = ({ currentStep, setCurrentStep }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <>
-      <div className="flex-1 p-[30px] overflow-auto">
-        <GenerateVideo />
-        <Discover />
+      <div className="flex-1 p-[30px] space-y-10 overflow-auto">
+        <div className="space-y-5">
+          <h1 className="text-lg font-medium">Choose Generation Method</h1>
+
+          <div className="grid grid-cols-3 gap-5">
+            {generationCards.map((item, index) => (
+              <div
+                key={index}
+                className="p-5 border rounded-lg border-slate-700"
+              >
+                <div className="flex items-center gap-3">
+                  <FaRegImage size={32} />
+                  <h2 className="font-medium">{item.label}</h2>
+                </div>
+                <p className="mt-3 text-sm">{item.description}</p>
+                <button
+                  onClick={() => setIsOpen(true)}
+                  disabled={index === 0}
+                  className="mt-5 px-5 py-2 w-full border rounded-lg text-black border-slate-700 bg-slate-300"
+                >
+                  Get Started
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-5">
+          <h1 className="text-lg font-medium">Recent Projects</h1>
+
+          <div className="grid grid-cols-3 gap-5">
+            {recentProducts.map((item, index) => (
+              <div>
+                <VideoComponent key={index} isVisible={false}>
+                  <div className="px-3 py-5 flex justify-between items-center w-full text-white bg-[#1c1c1c] rounded-b-md">
+                    <p className="text-sm font-medium">{item}</p>
+                    <div className="flex-shrink-0 flex items-center gap-2">
+                      <button className="w-5 h-5 rounded-lg flex-shrink-0">
+                        <DownloadCloud size={16} />
+                      </button>
+                      <button className="w-5 h-5 rounded-lg flex-shrink-0">
+                        <Share size={16} />
+                      </button>
+                    </div>
+                  </div>
+                </VideoComponent>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {isOpen && (
+        <TextToImagePromptModal
+          onClose={() => setIsOpen(false)}
+          setCurrentStep={setCurrentStep}
+        />
+      )}
     </>
   );
 };
