@@ -119,18 +119,13 @@ const AIVideoGeneratorBottom: React.FC<{
             </div>
           </div>
         </section>
-        <div
-          id="navigation-buttons"
-          className={classNames(
-            `flex`,
-            currentStep === 1 ? "justify-end" : "justify-between"
-          )}
-        >
-          {currentStep !== 1 && (
-            <button className="px-6 py-2 border rounded-lg hover:bg-zinc-700">
-              <i className="fa-solid fa-arrow-left mr-2"></i>Back
-            </button>
-          )}
+        <div id="navigation-buttons" className="flex justify-between">
+          <button
+            onClick={() => setCurrentStep((prev) => prev - 1)}
+            className="px-6 py-2 border rounded-lg hover:bg-zinc-700"
+          >
+            <i className="fa-solid fa-arrow-left mr-2"></i>Back
+          </button>
           <button
             onClick={() => setCurrentStep((prev) => prev + 1)}
             className="px-6 py-2 border rounded-lg hover:bg-zinc-700"
@@ -154,7 +149,6 @@ const Step2: React.FC<{
         currentStep={currentStep}
         setCurrentStep={setCurrentStep}
       />
-      u
     </>
   );
 };
