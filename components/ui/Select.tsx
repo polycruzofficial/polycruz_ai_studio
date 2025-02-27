@@ -11,6 +11,7 @@ interface SelectProps {
   onChange: (value: string) => void;
   placeholder?: string;
   className?: string;
+  selectClassName?: string;
 }
 
 const Select: React.FC<SelectProps> = ({
@@ -18,6 +19,7 @@ const Select: React.FC<SelectProps> = ({
   onChange,
   placeholder = "Select an option",
   className = "",
+  selectClassName = "",
 }) => {
   const [selected, setSelected] = useState<Option | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +33,7 @@ const Select: React.FC<SelectProps> = ({
   return (
     <div className={`mt-3 relative w-64 ${className}`}>
       <div
-        className="p-3 border rounded-md text-sm cursor-pointer flex justify-between items-center border-black01 bg-transparent text-white"
+        className={`p-3 border rounded-md text-sm cursor-pointer flex justify-between items-center border-black01 bg-transparent text-white ${selectClassName}`}
         onClick={() => setIsOpen(!isOpen)}
       >
         <span className={`${selected ? "text-white" : "text-grey"}`}>

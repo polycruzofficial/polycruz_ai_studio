@@ -89,7 +89,7 @@ const AIVideoGeneratorTop: React.FC<{
   );
 };
 
-const Step3: React.FC<{
+const Step4: React.FC<{
   currentStep: number;
   setCurrentStep: Dispatch<SetStateAction<number>>;
 }> = ({ currentStep, setCurrentStep }) => {
@@ -175,4 +175,4 @@ const RangePicker = ({
   );
 };
 
-export default Step3;
+export default Step4;

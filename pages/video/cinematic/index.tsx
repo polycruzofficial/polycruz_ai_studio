@@ -4,6 +4,7 @@ import Step1 from "./components/steps/Step1";
 import Step2 from "./components/steps/Step2";
 import Step3 from "./components/steps/Step3";
 import Step4 from "./components/steps/Step4";
+import Step5 from "./components/steps/Step5";
 
 const Video = () => {
   const [step, setStep] = useState(1);
@@ -14,6 +15,7 @@ const Video = () => {
       {step === 2 && <Step2 currentStep={step} setCurrentStep={setStep} />}
       {step === 3 && <Step3 currentStep={step} setCurrentStep={setStep} />}
       {step === 4 && <Step4 currentStep={step} setCurrentStep={setStep} />}
+      {step === 5 && <Step5 setCurrentStep={setStep} />}
     </Layout>
   );
 };
