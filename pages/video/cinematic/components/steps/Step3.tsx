@@ -1,12 +1,17 @@
 import classNames from "classnames";
 import { Dispatch, SetStateAction, useState } from "react";
-import { CiMenuKebab } from "react-icons/ci";
-
-const aspectRatioList = [
-  { label: "16.9 Widescreen", description: "Perfect for YouTube, TV" },
-  { label: "Anime Preview", description: "Ideal for Instagram" },
-  { label: "Cyberpunk Preview", description: "9:16 Verrtical" },
-];
+import { LuPanelLeft, LuPanelRight } from "react-icons/lu";
+import { TbCaptureFilled, TbCapture } from "react-icons/tb";
+import {
+  FaArrowLeft,
+  FaArrowRightLong,
+  FaArrowDown,
+  FaArrowUp,
+  FaExpand,
+} from "react-icons/fa6";
+import { LuRotateCcwSquare, LuRotateCwSquare } from "react-icons/lu";
+import { MdOutlineZoomIn, MdOutlineZoomOut } from "react-icons/md";
+import { AiOutlineShake } from "react-icons/ai";
 
 const AIVideoGeneratorTop: React.FC<{
   currentStep: number;
@@ -73,16 +78,181 @@ const AIVideoGeneratorTop: React.FC<{
   );
 };
 
+const CameraShots = () => {
+  return (
+    <section id="cast-selection" className="mb-12">
+      <h2 className="text-xl mb-6">Camera Shots</h2>
+      <div className="grid grid-cols-3 gap-3">
+        {/* GRID ITEMS START */}
+        <div className="border rounded-xl p-4 hover:shadow-lg cursor-pointer border-slate-700">
+          <div className="bg-gray-700 relative h-40 rounded-lg mb-4" />
+          <div className="p-2 flex text-xs gap-2">
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <FaArrowLeft />
+              <span>Truck left</span>
+            </button>
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <FaArrowRightLong />
+              <span>Truck right</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="border rounded-xl p-4 hover:shadow-lg cursor-pointer border-slate-700">
+          <div className="bg-gray-700 relative h-40 rounded-lg mb-4" />
+          <div className="p-2 flex text-xs gap-2">
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <LuPanelLeft />
+              <span>Pan left</span>
+            </button>
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <LuPanelRight />
+              <span>Pan right</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="border rounded-xl p-4 hover:shadow-lg cursor-pointer border-slate-700">
+          <div className="bg-gray-700 relative h-40 rounded-lg mb-4" />
+          <div className="p-2 flex text-xs gap-2">
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <TbCaptureFilled />
+              <span>Push in</span>
+            </button>
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <TbCapture />
+              <span>Pull out</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="border rounded-xl p-4 hover:shadow-lg cursor-pointer border-slate-700">
+          <div className="bg-gray-700 relative h-40 rounded-lg mb-4" />
+          <div className="p-2 flex text-xs gap-2">
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <FaArrowUp />
+              <span>Pedestal up</span>
+            </button>
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <FaArrowDown />
+              <span>Pedestal down</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="border rounded-xl p-4 hover:shadow-lg cursor-pointer border-slate-700">
+          <div className="bg-gray-700 relative h-40 rounded-lg mb-4" />
+          <div className="p-2 flex text-xs gap-2">
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <LuRotateCcwSquare />
+              <span>Pan left</span>
+            </button>
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <LuRotateCwSquare />
+              <span>Pan right</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="border rounded-xl p-4 hover:shadow-lg cursor-pointer border-slate-700">
+          <div className="bg-gray-700 relative h-40 rounded-lg mb-4" />
+          <div className="p-2 flex text-xs gap-2">
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <MdOutlineZoomIn />
+              <span>Push in</span>
+            </button>
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <MdOutlineZoomOut />
+              <span>Pull out</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="border rounded-xl p-4 hover:shadow-lg cursor-pointer border-slate-700">
+          <div className="bg-gray-700 relative h-40 rounded-lg mb-4" />
+          <div className="p-2 flex text-xs gap-2">
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <AiOutlineShake />
+              <span>Shake</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="border rounded-xl p-4 hover:shadow-lg cursor-pointer border-slate-700">
+          <div className="bg-gray-700 relative h-40 rounded-lg mb-4" />
+          <div className="p-2 flex text-xs gap-2">
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <AiOutlineShake />
+              <span>Shake</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="border rounded-xl p-4 hover:shadow-lg cursor-pointer border-slate-700">
+          <div className="bg-gray-700 relative h-40 rounded-lg mb-4" />
+          <div className="p-2 flex text-xs gap-2">
+            <button className="flex-1 bg-slate-700 bg-opacity-30 hover:bg-opacity-50 rounded-lg py-1 text-white flex flex-col items-center gap-1">
+              <FaExpand />
+              <span>Shake</span>
+            </button>
+          </div>
+        </div>
+        {/* GRID ITEMS END */}
+      </div>
+    </section>
+  );
+};
+
 const cameraShots = [
   { label: "Wide Shot", description: "Establishing scene view" },
   { label: "Close-up", description: "Detailed face shots" },
   { label: "Tracking Shot", description: "Following movement" },
 ];
 
+const aspectRatioList = [
+  { label: "16.9 Widescreen", description: "Perfect for YouTube, TV" },
+  { label: "Anime Preview", description: "Ideal for Instagram" },
+  { label: "Cyberpunk Preview", description: "9:16 Verrtical" },
+];
+
+const motionEffectsList = [
+  "Debut",
+  "Freedom",
+  "Left circling",
+  "Right circlin",
+  "Upward tilt",
+  "Left walking",
+  "Right walking",
+  "Downward tilt",
+  "Stage left",
+  "Stage right",
+  "Scenic shot",
+];
+
+const MotionEffects = () => {
+  return (
+    <section id="cast-selection" className="mb-12">
+      <h2 className="text-xl mb-6">Motion Effects</h2>
+      <div className="grid grid-cols-3 gap-6">
+        {motionEffectsList.map((item, index) => (
+          <div
+            key={index}
+            className="border rounded-xl p-4 hover:shadow-lg cursor-pointer hover:border-slate-300 border-slate-700"
+          >
+            <div className="bg-gray-700 h-40 rounded-lg flex items-center justify-center mb-4" />
+            <div className="space-y-3">
+              <p className="text-white text-sm font-medium">{item}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
 const AIVideoGeneratorBottom: React.FC<{
-  currentStep: number;
   setCurrentStep: Dispatch<SetStateAction<number>>;
-}> = ({ currentStep, setCurrentStep }) => {
+}> = ({ setCurrentStep }) => {
   const [selectedCharacter, setSelectedCharacter] = useState(
     cameraShots[0].label
   );
@@ -91,53 +261,9 @@ const AIVideoGeneratorBottom: React.FC<{
   return (
     <div id="app-container" className="bg-neutral-50">
       <main id="main-content" className="container mx-auto px-4 py-8">
-        <section id="cast-selection" className="mb-12">
-          <h2 className="text-xl mb-6">Camera Shots</h2>
-          <div className="grid grid-cols-3 gap-6">
-            {cameraShots.map((item, index) => (
-              <div
-                onClick={() => setSelectedCharacter(item.label)}
-                key={index}
-                className={classNames(
-                  `border rounded-xl p-4 hover:shadow-lg cursor-pointer hover:border-slate-300`,
-                  item.label === selectedCharacter
-                    ? "border-slate-300"
-                    : "border-slate-700"
-                )}
-              >
-                <div className="bg-gray-700 h-40 rounded-lg flex items-center justify-center mb-4">
-                  <p className="text-sm">{item.label} Preview</p>
-                </div>
-                <div className="space-y-3">
-                  <p className="text-white text-sm font-medium">{item.label}</p>
-                  <p className="text-white text-xs">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <CameraShots />
 
-        <h2 className="text-xl mb-6">Motion Effects</h2>
-        <div className="grid grid-cols-4 gap-6">
-          {["Slow Motion", "Time Lapse", "Dynamic Zoom", "Depth of Field"].map(
-            (item, index) => (
-              <div
-                onClick={() => setSelectedEffect(item)}
-                key={index}
-                className={classNames(
-                  `border rounded-xl p-4 hover:shadow-lg cursor-pointer hover:border-slate-300`,
-                  item === selectedEffect
-                    ? "border-slate-300"
-                    : "border-slate-700"
-                )}
-              >
-                <div className="">
-                  <p className="text-sm text-white">{item}</p>
-                </div>
-              </div>
-            )
-          )}
-        </div>
+        <MotionEffects />
 
         <div id="navigation-buttons" className="mt-10 flex justify-between">
           <button
@@ -165,10 +291,7 @@ const Step3: React.FC<{
   return (
     <div className="flex-1 p-[30px] space-y-10 overflow-auto">
       <AIVideoGeneratorTop currentStep={currentStep} />
-      <AIVideoGeneratorBottom
-        currentStep={currentStep}
-        setCurrentStep={setCurrentStep}
-      />
+      <AIVideoGeneratorBottom setCurrentStep={setCurrentStep} />
     </div>
   );
 };
