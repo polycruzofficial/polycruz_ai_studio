@@ -139,6 +139,36 @@ function NewDrawer({
       link: routes.audio,
       title: "Audio",
       display: true,
+      subItems: [
+        {
+          logo: (
+            <ExploreIcon
+              className={`fill-grey dark:hover:fill-dark-primary-light hover:fill-primary ${
+                checkUrl(routes.audioStandard)
+                  ? "dark:fill-dark-primary-light fill-primary"
+                  : "fill-grey"
+              }`}
+            />
+          ),
+          link: routes.audioStandard,
+          title: "Audio Standard",
+          display: true,
+        },
+        {
+          logo: (
+            <ExploreIcon
+              className={`fill-grey dark:hover:fill-dark-primary-light hover:fill-primary ${
+                checkUrl(routes.audioPro)
+                  ? "dark:fill-dark-primary-light fill-primary"
+                  : "fill-grey"
+              }`}
+            />
+          ),
+          link: routes.audioPro,
+          title: "Pro Audio",
+          display: true,
+        },
+      ],
     },
     {
       logo: (

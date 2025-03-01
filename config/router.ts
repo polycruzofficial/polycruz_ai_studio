@@ -12,21 +12,24 @@ const routes = {
   upcomingDrops: "/upcoming-drops",
   watchlist: "/watch-list",
   walletPortfolio: "/WalletPortfolio",
-  counterFeit:"/detectcounter",
+  counterFeit: "/detectcounter",
   gamefi: "/gamefi",
 
-  nftCraft: '/nft-craft',
-  digiCraft: '/digi-craft',
-  traitCraft: '/trait-craft',
-  audio: '/audio',
+  nftCraft: "/nft-craft",
+  digiCraft: "/digi-craft",
+  traitCraft: "/trait-craft",
 
-  video: '/video',
-  videoStandard: '/video/standard',
-  videoCinematic: '/video/cinematic',
-  videoShort: '/video/short',
+  audio: "/audio",
+  audioStandard: "/audio/standard",
+  audioPro: "/audio/pro",
+
+  video: "/video",
+  videoStandard: "/video/standard",
+  videoCinematic: "/video/cinematic",
+  videoShort: "/video/short",
 
   exportAssets: "/export-assets",
-  settings: '/settings'
+  settings: "/settings",
 };
 
 export default routes;
