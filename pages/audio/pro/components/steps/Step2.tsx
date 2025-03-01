@@ -49,7 +49,6 @@ const AudioNFT = () => {
 };
 
 const Step2: React.FC<{
-  currentStep: number;
   setCurrentStep: Dispatch<SetStateAction<number>>;
 }> = ({ setCurrentStep }) => {
   return (

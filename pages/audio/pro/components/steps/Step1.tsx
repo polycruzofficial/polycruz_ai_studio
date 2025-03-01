@@ -98,7 +98,6 @@ const RecentGenerations: React.FC<{
 };
 
 const Step1: React.FC<{
-  currentStep: number;
   setCurrentStep: Dispatch<SetStateAction<number>>;
 }> = ({ setCurrentStep }) => {
   return (
