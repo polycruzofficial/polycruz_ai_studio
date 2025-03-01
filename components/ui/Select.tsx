@@ -21,7 +21,7 @@ const Select: React.FC<SelectProps> = ({
   className = "",
   selectClassName = "",
 }) => {
-  const [selected, setSelected] = useState<Option | null>(null);
+  const [selected, setSelected] = useState<Option | null>(options[0] || null);
   const [isOpen, setIsOpen] = useState(false);
 
   const handleSelect = (option: Option) => {

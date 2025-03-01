@@ -91,7 +91,7 @@ const Step5: React.FC<{
           </div>
 
           <div className="mt-5">
-            <p className="font-semibold text-zinc-300">Duration</p>
+            <p className="font-semibold text-zinc-300">Style</p>
             <Select
               options={[{ label: "Realistic", value: "realistic" }]}
               onChange={() => {}}
